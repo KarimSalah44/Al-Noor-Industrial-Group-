@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعة النور الصناعية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine JS -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* أنماط مخصصة */
+        :root {
+            --primary: #8B1A1A;
+            --primary-dark: #5C0F0F;
+            --accent: #B8860B;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        [x-cloak] { display: none !important; }
+        
+        /* شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* تأثير الزجاج */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .sticky-nav.scrolled {
+            background: rgba(255,255,255,0.98);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        /* حركة النص المتحرك */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+        .marquee-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, #B22222 50%, var(--primary) 100%);
+        }
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 30s linear infinite;
+            will-change: transform;
+            width: max-content;
+        }
+        .marquee-content:hover { animation-play-state: paused; }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 2rem;
+            flex-shrink: 0;
+        }
+
+        /* بطاقات المنتجات */
+        .product-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* تأثير ظهور العناصر */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4,0,0.2,1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* زر النبض */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 25px rgba(139,26,26,0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 20px 35px rgba(139,26,26,0.4); }
+        }
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+
+        /* مودال الصور - جديد */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+        .modal-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        /* السايد بار للجوال */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100%;
+            background: var(--primary-dark);
+            z-index: 2000;
+            padding: 2rem 1.5rem;
+            transition: 0.4s;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+        }
+        .sidebar.active {
+            right: 0;
+        }
+        .sidebar .close-btn {
+            color: white;
+            font-size: 2rem;
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            cursor: pointer;
+        }
+        .sidebar-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .sidebar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 0.5rem;
+        }
+        .sidebar-links a:hover {
+            color: var(--accent);
+        }
+        .sidebar-social {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+        .sidebar-social a {
+            color: white;
+            font-size: 1.8rem;
+            transition: 0.3s;
+        }
+        .sidebar-social a:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+            display: none;
+        }
+        .overlay.active {
+            display: block;
+        }
+
+        /* أنماط جديدة للمشاريع - تم التعديل */
+        .project-overlay {
+            background: rgba(0, 0, 0, 0.4); /* خلفية سوداء شفافة خفيفة */
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            transition: opacity 0.3s ease;
+        }
+        .project-overlay.hidden-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .project-overlay h4 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8); /* ظل للنص */
+            font-weight: bold;
+            color: white;
+        }
+        /* تصميم أزرار الواتساب الجديدة */
+        .whatsapp-btn {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            background: linear-gradient(145deg, var(--primary), #B22222);
+            color: white;
+            border-color: white;
+        }
+        /* تعديل صور العملاء */
+        .client-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            max-height: 80px;
+        }
+        .client-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 120px;
+        }
+        /* فريق القيادة */
+        .team-img {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .team-img:hover {
+            transform: scale(1.05);
+        }
+        /* زر الواتساب العائم */
+        .whatsapp-float {
+            width: 50px;
+            height: 50px;
+            bottom: 20px;
+            left: 20px;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900" x-data="industrialSystem()" x-init="init()">
+
+    <!-- شريط الإعلانات المتحرك -->
+    <div class="marquee-container text-white py-2">
+        <div class="marquee-content">
+            <div class="marquee-item">
+                <i class="fas fa-industry text-amber-200"></i>
+                <span class="text-sm font-bold">🏭 مجموعة النور الصناعية - خبرة 15 عاماً في التعبئة والتغليف</span>
+                <span class="mx-4">|</span>
+                <i class="fas fa-truck text-amber-200"></i>
+                <span class="text-sm">توصيل لجميع المحافظات</span>
+                <span class="mx-4">|</span>
+                <i class="fas fa-certificate text-amber-200"></i>
+                <span class="text-sm">معتمدين من ISO 9001</span>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-industry text-amber-200"></i>
+                <span class="text-sm font-bold">🏭 مجموعة النور الصناعية - خبرة 15 عاماً في التعبئة والتغليف</span>
+                <span class="mx-4">|</span>
+                <i class="fas fa-truck text-amber-200"></i>
+                <span class="text-sm">توصيل لجميع المحافظات</span>
+                <span class="mx-4">|</span>
+                <i class="fas fa-certificate text-amber-200"></i>
+                <span class="text-sm">معتمدين من ISO 9001</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <nav class="sticky-nav glass-effect sticky top-0 z-50 py-2 border-b border-gray-100"
+         :class="{'scrolled': windowScroll > 50}">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <!-- الشعار دائري مع صورة مضبوطة -->
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full overflow-hidden bg-white shadow-md flex items-center justify-center">
+                        <img src="https://iili.io/qff7nWB.jpg" alt="مجموعة النور" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black tracking-tight text-[#8B1A1A]">مجموعة النور الصناعية</h1>
+                        <p class="text-xs text-gray-500 -mt-1">للصناعات الورقية</p>
+                    </div>
+                </div>
+
+                <!-- روابط التنقل للكمبيوتر -->
+                <div class="hidden lg:flex items-center">
+                    <div class="flex gap-1">
+                        <a href="#home" class="text-gray-700 font-semibold hover:text-[#8B1A1A] transition px-3 py-2 relative group">
+                            الرئيسية
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#8B1A1A] group-hover:w-full transition-all"></span>
+                        </a>
+                        <a href="#about" class="text-gray-700 font-semibold hover:text-[#8B1A1A] transition px-3 py-2 relative group">
+                            عن المجموعة
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#8B1A1A] group-hover:w-full transition-all"></span>
+                        </a>
+                        <a href="#products" class="text-gray-700 font-semibold hover:text-[#8B1A1A] transition px-3 py-2 relative group">
+                            منتجاتنا
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#8B1A1A] group-hover:w-full transition-all"></span>
+                        </a>
+                        <a href="#services" class="text-gray-700 font-semibold hover:text-[#8B1A1A] transition px-3 py-2 relative group">
+                            خدماتنا
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#8B1A1A] group-hover:w-full transition-all"></span>
+                        </a>
+                        <a href="#projects" class="text-gray-700 font-semibold hover:text-[#8B1A1A] transition px-3 py-2 relative group">
+                            مشاريعنا
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#8B1A1A] group-hover:w-full transition-all"></span>
+                        </a>
+                        <a href="#team" class="text-gray-700 font-semibold hover:text-[#8B1A1A] transition px-3 py-2 relative group">
+                            فريقنا
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#8B1A1A] group-hover:w-full transition-all"></span>
+                        </a>
+                        <a href="#clients" class="text-gray-700 font-semibold hover:text-[#8B1A1A] transition px-3 py-2 relative group">
+                            عملاؤنا
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#8B1A1A] group-hover:w-full transition-all"></span>
+                        </a>
+                        <a href="#contact" class="text-gray-700 font-semibold hover:text-[#8B1A1A] transition px-3 py-2 relative group">
+                            اتصل بنا
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#8B1A1A] group-hover:w-full transition-all"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- أزرار الإجراءات -->
+                <div class="flex items-center gap-3">
+                    <!-- زر القائمة للموبايل - يفتح السايد بار -->
+                    <button @click="openSidebar" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa fa-bars text-xl text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- السايد بار للجوال مع أيقونات سوشيال -->
+    <div class="sidebar" :class="{'active': sidebarOpen}">
+        <div class="close-btn" @click="sidebarOpen = false"><i class="fas fa-times"></i></div>
+        <div class="sidebar-links">
+            <a href="#home" @click="sidebarOpen = false">الرئيسية</a>
+            <a href="#about" @click="sidebarOpen = false">عن المجموعة</a>
+            <a href="#products" @click="sidebarOpen = false">منتجاتنا</a>
+            <a href="#services" @click="sidebarOpen = false">خدماتنا</a>
+            <a href="#projects" @click="sidebarOpen = false">مشاريعنا</a>
+            <a href="#team" @click="sidebarOpen = false">فريقنا</a>
+            <a href="#clients" @click="sidebarOpen = false">عملاؤنا</a>
+            <a href="#contact" @click="sidebarOpen = false">اتصل بنا</a>
+        </div>
+        <div class="sidebar-social">
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+    <div class="overlay" :class="{'active': sidebarOpen}" @click="sidebarOpen = false"></div>
+
+    <!-- الهيرو (البنر الرئيسي) -->
+    <header id="home" class="relative overflow-hidden min-h-[70vh] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://iili.io/qCvEamQ.jpg" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div class="relative container mx-auto px-4 lg:px-8 text-center text-white z-10">
+            <h2 class="text-5xl md:text-7xl font-black mb-6 leading-tight animate__animated animate__fadeInDown">
+                مجموعة النور <span class="text-amber-300">الصناعية</span>
+            </h2>
+            <p class="text-2xl md:text-3xl mb-10 animate__animated animate__fadeInUp animate__delay-1s">
+                الريادة في التعبئة والتغليف والصناعات الورقية
+            </p>
+            <a href="#products" class="inline-block bg-white text-[#8B1A1A] px-8 py-4 md:px-12 md:py-5 rounded-xl font-bold text-xl hover:bg-amber-100 transition-all shadow-lg pulse-btn">
+                <i class="fas fa-box-open ml-2"></i> اكتشف منتجاتنا
+            </a>
+        </div>
+    </header>
+
+    <!-- قسم المميزات -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-red-50 to-white hover:shadow-lg transition animate-on-scroll">
+                    <div class="w-20 h-20 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-industry text-3xl text-[#8B1A1A]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">أكبر مصنع في المنطقة</h3>
+                    <p class="text-gray-600">5 مصانع متكاملة بمساحة 20,000 متر مربع</p>
+                </div>
+                <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-red-50 to-white hover:shadow-lg transition animate-on-scroll delay-1">
+                    <div class="w-20 h-20 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-award text-3xl text-[#8B1A1A]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">شهادات الجودة</h3>
+                    <p class="text-gray-600">معتمدين دولياً في جميع المنتجات</p>
+                </div>
+                <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-red-50 to-white hover:shadow-lg transition animate-on-scroll delay-2">
+                    <div class="w-20 h-20 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-headset text-3xl text-[#8B1A1A]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">دعم فني</h3>
+                    <p class="text-gray-600">فريق متخصص لمساعدتك في اختيار المنتج المناسب</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- عن المجموعة -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-on-scroll">
+                    <h2 class="text-4xl font-black text-gray-800 mb-6">عن مجموعة النور</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        <span class="text-[#8B1A1A] font-bold">مجموعة النور الصناعية</span> هي صرح صناعي متكامل يضم عدة مصانع متخصصة في مجالات التعبئة والتغليف والصناعات الورقية والتحويلية. نقدم حلولاً مبتكرة تلبي احتياجات السوق المحلي والإقليمي، مع التزام راسخ بالجودة.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        نمتلك خبرة واسعة في إنتاج الكرتون المضلع، والكرتون الاستثماري، والأظرف الورقية، وتشكيل البلاستيك، وصناعة السلفان، وصناعة الفاكيوم.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-xl shadow-sm">
+                            <h3 class="text-3xl font-black text-[#8B1A1A] mb-2">+15</h3>
+                            <p class="text-gray-700">عاماً من الخبرة</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm">
+                            <h3 class="text-3xl font-black text-[#8B1A1A] mb-2">+200</h3>
+                            <p class="text-gray-700">عميل من كبرى الشركات</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-on-scroll">
+                    <img src="https://iili.io/qff4yhJ.jpg" class="w-full h-[450px] object-cover rounded-3xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- منتجاتنا (6 بطاقات) -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-gray-800 mb-4">منتجاتنا</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">اختر المنتج لعرض معرض الصور الخاص به</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- بطاقة كرتون مضلع -->
+                <div @click="showProductDetail('corrugated')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://iili.io/qqPIaMG.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">كرتون مضلع</h3>
+                        <p class="text-gray-500 text-sm">صناديق تعبئة متينة حسب الطلب</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-[#8B1A1A] font-bold">اكتشف المزيد</span>
+                            <i class="fas fa-arrow-left text-[#8B1A1A]"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- بطاقة كرتون استثماري -->
+                <div @click="showProductDetail('investment')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll delay-1">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://iili.io/qqiRFaf.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">كرتون استثماري</h3>
+                        <p class="text-gray-500 text-sm">كرتون عالي الجودة للاستخدامات المتعددة</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-[#8B1A1A] font-bold">اكتشف المزيد</span>
+                            <i class="fas fa-arrow-left text-[#8B1A1A]"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- بطاقة أظرف ورقية -->
+                <div @click="showProductDetail('envelopes')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll delay-2">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://iili.io/qCQKCx9.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">أظرف ورقية</h3>
+                        <p class="text-gray-500 text-sm">أظرف بجميع المقاسات بجودة طباعة عالية</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-[#8B1A1A] font-bold">اكتشف المزيد</span>
+                            <i class="fas fa-arrow-left text-[#8B1A1A]"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- بطاقة تشكيل البلاستيك -->
+                <div @click="showProductDetail('plastic')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll delay-3">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://iili.io/qCS5cyN.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">تشكيل البلاستيك</h3>
+                        <p class="text-gray-500 text-sm">منتجات بلاستيكية حسب الطلب</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-[#8B1A1A] font-bold">اكتشف المزيد</span>
+                            <i class="fas fa-arrow-left text-[#8B1A1A]"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- بطاقة صناعة السلفان -->
+                <div @click="showProductDetail('silver')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll delay-4">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://iili.io/qCSaEZP.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">صناعة السلفان</h3>
+                        <p class="text-gray-500 text-sm">أفلام تغليف عالية الشفافية</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-[#8B1A1A] font-bold">اكتشف المزيد</span>
+                            <i class="fas fa-arrow-left text-[#8B1A1A]"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- بطاقة صناعة الفاكيوم -->
+                <div @click="showProductDetail('vacuum')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll delay-5">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://iili.io/qCSEaI4.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">صناعة الفاكيوم</h3>
+                        <p class="text-gray-500 text-sm">تشكيل حراري للبلاستيك</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-[#8B1A1A] font-bold">اكتشف المزيد</span>
+                            <i class="fas fa-arrow-left text-[#8B1A1A]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أقسام تفاصيل المنتجات (تظهر عند النقر) - تم إزالة زر الإغلاق من الأعلى وإضافته في الأسفل -->
+            <div id="product-detail-container" class="mt-16 space-y-12">
+                <template x-for="(product, key) in productDetails" :key="key">
+                    <div x-show="activeProduct === key" x-transition class="product-detail-section bg-gray-50 rounded-3xl p-8">
+                        <h3 class="text-2xl md:text-3xl font-bold text-[#8B1A1A] text-center mb-8" x-text="product.title"></h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <template x-for="(img, index) in product.images" :key="index">
+                                <div class="overflow-hidden rounded-2xl shadow-lg cursor-pointer" @click="openImageModal(img)">
+                                    <img :src="img" class="w-full h-48 object-cover hover:scale-110 transition duration-500">
+                                </div>
+                            </template>
+                        </div>
+                        <!-- زر الإغلاق في الأسفل -->
+                        <div class="flex justify-center mt-8">
+                            <button @click="activeProduct = null; scrollToProducts()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-xl font-bold text-lg transition">
+                                <i class="fas fa-times ml-2"></i> إغلاق
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدماتنا -->
+    <section id="services" class="py-20 bg-gradient-to-br from-[#8B1A1A] to-[#B22222] text-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4">خدماتنا</h2>
+                <p class="text-white/80 max-w-2xl mx-auto">حلول متكاملة تلبي احتياجاتكم الصناعية</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center hover:bg-white/20 transition animate-on-scroll">
+                    <i class="fas fa-boxes text-5xl mb-6 text-amber-300"></i>
+                    <h3 class="text-2xl font-bold mb-3">تعبئة وتغليف</h3>
+                    <p class="text-white/80">حلول متكاملة لتعبئة المنتجات بجودة عالية</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center hover:bg-white/20 transition animate-on-scroll delay-1">
+                    <i class="fas fa-pencil-ruler text-5xl mb-6 text-amber-300"></i>
+                    <h3 class="text-2xl font-bold mb-3">تصميم عبوات</h3>
+                    <p class="text-white/80">تصميم عبوات مبتكرة تناسب علامتك التجارية</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center hover:bg-white/20 transition animate-on-scroll delay-2">
+                    <i class="fas fa-print text-5xl mb-6 text-amber-300"></i>
+                    <h3 class="text-2xl font-bold mb-3">طباعة أوفست</h3>
+                    <p class="text-white/80">طباعة عالية الجودة على مختلف الخامات</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center hover:bg-white/20 transition animate-on-scroll delay-3">
+                    <i class="fas fa-truck text-5xl mb-6 text-amber-300"></i>
+                    <h3 class="text-2xl font-bold mb-3">خدمات لوجستية</h3>
+                    <p class="text-white/80">تخزين وشحن المنتجات لأي مكان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المشاريع (مع خلفية خفيفة وظل نص) -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-gray-800 mb-4">أحدث المشاريع</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">نفخر بتنفيذ مشاريع كبرى لشركات رائدة</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- كل مشروع يحتوي على حالة نقرة محلية -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
+                    <img src="https://iili.io/qff4ZdP.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
+                        <h4 class="text-white font-bold text-xl">صناعات الكرتون</h4>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
+                    <img src="https://iili.io/qff4yhJ.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
+                        <h4 class="text-white font-bold text-xl">خط إنتاج جديد - العاشر</h4>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
+                    <img src="https://iili.io/qff6d1p.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
+                        <h4 class="text-white font-bold text-xl">تصدير للسعودية</h4>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
+                    <img src="https://iili.io/qff62rN.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
+                        <h4 class="text-white font-bold text-xl">تصميم خاص لكل شركة</h4>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
+                    <img src="https://iili.io/qff6lQj.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
+                        <h4 class="text-white font-bold text-xl">مصنع ورق - تشكيل البلاستك</h4>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
+                    <img src="https://iili.io/qff4See.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
+                        <h4 class="text-white font-bold text-xl">مشروع جديد</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- آراء العملاء (6 آراء) -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-gray-800 mb-4">آراء العملاء</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">ماذا قالوا عن خدماتنا</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 6 تعليقات -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg relative animate-on-scroll">
+                    <i class="fas fa-quote-right text-6xl text-[#8B1A1A] opacity-10 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6 relative z-10">"تعاملنا مع مجموعة النور منذ سنوات، وهم دائمًا على قدر المسؤولية من حيث الجودة والالتزام بالمواعيد."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-[#8B1A1A] rounded-full flex items-center justify-center text-white font-bold text-xl">أ</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">أحمد السيد</h4>
+                            <p class="text-sm text-gray-500">مدير شركة الأمل</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg relative animate-on-scroll delay-1">
+                    <i class="fas fa-quote-right text-6xl text-[#8B1A1A] opacity-10 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6">"منتجاتهم ممتازة وفريق العمل محترف. أنصح بالتعامل معهم لكل من يبحث عن الجودة."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-[#8B1A1A] rounded-full flex items-center justify-center text-white font-bold text-xl">م</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">منى يوسف</h4>
+                            <p class="text-sm text-gray-500">مصممة جرافيك</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg relative animate-on-scroll delay-2">
+                    <i class="fas fa-quote-right text-6xl text-[#8B1A1A] opacity-10 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6">"الدعم الفني والتواصل معهم سهل وسريع. سعداء بالتعاون مع مجموعة النور."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-[#8B1A1A] rounded-full flex items-center justify-center text-white font-bold text-xl">خ</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">خالد محمود</h4>
+                            <p class="text-sm text-gray-500">مدير مشتريات</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg relative animate-on-scroll delay-3">
+                    <i class="fas fa-quote-right text-6xl text-[#8B1A1A] opacity-10 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6">"جودة المنتجات وسرعة التسليم تجعلهم الخيار الأول لنا."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-[#8B1A1A] rounded-full flex items-center justify-center text-white font-bold text-xl">س</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">سارة أحمد</h4>
+                            <p class="text-sm text-gray-500">مدير تسويق</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg relative animate-on-scroll delay-4">
+                    <i class="fas fa-quote-right text-6xl text-[#8B1A1A] opacity-10 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6">"أسعار منافسة وجودة ممتازة، استمروا في التميز."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-[#8B1A1A] rounded-full flex items-center justify-center text-white font-bold text-xl">ع</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">عمر حسن</h4>
+                            <p class="text-sm text-gray-500">مستورد</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg relative animate-on-scroll delay-5">
+                    <i class="fas fa-quote-right text-6xl text-[#8B1A1A] opacity-10 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6">"فريق عمل متعاون وخبرة كبيرة في المجال."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-[#8B1A1A] rounded-full flex items-center justify-center text-white font-bold text-xl">ن</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">نورا سامي</h4>
+                            <p class="text-sm text-gray-500">صاحبة مصنع</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فريق القيادة (مع إمكانية النقر على الصور) -->
+    <section id="team" class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-gray-800 mb-4">فريق القيادة</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">نخبة من الخبراء يقودون مسيرة النجاح</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- شخص 1 -->
+                <div class="text-center animate-on-scroll">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-[#8B1A1A] shadow-lg mb-4 cursor-pointer team-img" @click="openImageModal('')">
+                        <img src="" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-gray-800">فرج ربيع</h4>
+                    <p class="text-sm text-[#8B1A1A]">الرئيس التنفيذي</p>
+                </div>
+                <!-- شخص 2 -->
+                <div class="text-center animate-on-scroll delay-1">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-[#8B1A1A] shadow-lg mb-4 cursor-pointer team-img" @click="openImageModal('https://iili.io/qqiRLo7.jpg')">
+                        <img src="https://iili.io/qqiRLo7.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-gray-800">عمرو ربيع</h4>
+                    <p class="text-sm text-[#8B1A1A]">الرئيس التنفيذي</p>
+                </div>
+                <!-- شخص 3 -->
+                <div class="text-center animate-on-scroll delay-2">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-[#8B1A1A] shadow-lg mb-4 cursor-pointer team-img" @click="openImageModal('')">
+                        <img src="" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-gray-800">محمد ربيع</h4>
+                    <p class="text-sm text-[#8B1A1A]">الرئيس التنفيذي</p>
+                </div>
+                <!-- شخص 4 -->
+                <div class="text-center animate-on-scroll delay-3">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-[#8B1A1A] shadow-lg mb-4 cursor-pointer team-img" @click="openImageModal('')">
+                        <img src="" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-gray-800">السيد ربيع</h4>
+                    <p class="text-sm text-[#8B1A1A]">مدير الإدارة</p>
+                </div>
+                <!-- شخص 5 -->
+                <div class="text-center animate-on-scroll delay-4">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-[#8B1A1A] shadow-lg mb-4 cursor-pointer team-img" @click="openImageModal('https://iili.io/qqiRUcG.jpg')">
+                        <img src="https://iili.io/qqiRUcG.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-gray-800">إبراهيم العشري</h4>
+                    <p class="text-sm text-[#8B1A1A]">مدير تنفيذي</p>
+                </div>
+                <!-- شخص 6 -->
+                <div class="text-center animate-on-scroll delay-5">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-[#8B1A1A] shadow-lg mb-4 cursor-pointer team-img" @click="openImageModal('')">
+                        <img src="" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-gray-800">الشيخ احمد</h4>
+                    <p class="text-sm text-[#8B1A1A]">مدير الإنتاج</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- عملاؤنا (مع إمكانية تكبير الصور) - تم التعديل -->
+    <section id="clients" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-gray-800 mb-4">عملاؤنا</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">نفخر بثقة كبرى الشركات</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                <div @click="openImageModal('https://iili.io/qff4yhJ.jpg')" class="client-card cursor-pointer">
+                    <img src="https://iili.io/qff4yhJ.jpg" class="client-logo">
+                </div>
+                <div @click="openImageModal('https://via.placeholder.com/150x80/8B1A1A/ffffff?text=Client+2')" class="client-card cursor-pointer">
+                    <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
+                </div>
+                <div @click="openImageModal('https://via.placeholder.com/150x80/B8860B/ffffff?text=Client+3')" class="client-card cursor-pointer">
+                    <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
+                </div>
+                <div @click="openImageModal('https://via.placeholder.com/150x80/8B1A1A/ffffff?text=Client+4')" class="client-card cursor-pointer">
+                    <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
+                </div>
+                <div @click="openImageModal('https://iili.io/qCZzLYX.jpg')" class="client-card cursor-pointer">
+                    <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فيديو يوتيوب تعريف عن المجموعة -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8 text-center">
+            <h2 class="text-4xl font-black text-gray-800 mb-8">تعرف على مجموعتنا</h2>
+            <div class="max-w-4xl mx-auto aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم اتصل بنا - أزرار حمراء وبيضاء -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-[#8B1A1A] to-[#5C0F0F] text-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4">تواصل معنا</h2>
+                <p class="text-white/80 max-w-2xl mx-auto">نحن هنا للإجابة على استفساراتكم وتقديم الدعم</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- معلومات الاتصال -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <i class="fas fa-phone-alt text-3xl text-amber-300"></i>
+                        <a href="https://wa.me/201127092067" class="text-xl hover:text-amber-300 transition">01127092067</a>
+                    </div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <i class="fas fa-phone-alt text-3xl text-amber-300"></i>
+                        <a href="https://wa.me/201103393396" class="text-xl hover:text-amber-300 transition">01103393396</a>
+                    </div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <i class="fas fa-map-marker-alt text-3xl text-amber-300"></i>
+                        <span class="text-xl">المحلة الكبري – شارع زغلول الدكروري – متفرع من مكتب العمل.</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <i class="fas fa-envelope text-3xl text-amber-300"></i>
+                        <span class="text-xl">info@elnourgroup.com</span>
+                    </div>
+                    <div class="flex gap-6 mt-8">
+                        <a href="#" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- نموذج الاتصال -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">أرسل رسالة</h3>
+                    <form id="contactForm" @submit.prevent="sendViaWhatsApp">
+                        <div class="mb-4">
+                            <input type="text" placeholder="الاسم" x-model="contactName" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-amber-300">
+                        </div>
+                        <div class="mb-4">
+                            <input type="email" placeholder="البريد الإلكتروني" x-model="contactEmail" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-amber-300">
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" placeholder="رقم الهاتف" x-model="contactPhone" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-amber-300">
+                        </div>
+                        <div class="mb-4">
+                            <textarea rows="4" placeholder="رسالتك" x-model="contactMessage" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-amber-300"></textarea>
+                        </div>
+                        <button type="submit" class="w-full whatsapp-btn py-4 rounded-xl font-bold text-lg transition">
+                            <i class="fab fa-whatsapp ml-2"></i> إرسال عبر واتساب
+                        </button>
+                    </form>
+                </div>
+
+                <!-- طلب عرض سعر -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">طلب عرض سعر</h3>
+                    <form id="quoteForm" @submit.prevent="sendQuoteViaWhatsApp">
+                        <div class="mb-4">
+                            <input type="text" placeholder="المنتج المطلوب" x-model="quoteProduct" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-amber-300" required>
+                        </div>
+                        <div class="mb-4">
+                            <input type="number" placeholder="الكمية" x-model="quoteQuantity" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-amber-300" required>
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" placeholder="اسم الشركة" x-model="quoteCompany" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-amber-300">
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" placeholder="رقم الهاتف للتواصل" x-model="quotePhone" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-amber-300" required>
+                        </div>
+                        <button type="submit" class="w-full whatsapp-btn py-4 rounded-xl font-bold text-lg transition">
+                            <i class="fab fa-whatsapp ml-2"></i> طلب عرض سعر
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر مع رابط KarimSalah -->
+    <footer class="bg-black text-gray-400 py-8 text-center">
+        <p>© 2026 مجموعة النور الصناعية - جميع الحقوق محفوظة</p>
+        <p class="mt-2 text-sm">
+            <a href="https://wa.me/201282853079" target="_blank" class="text-[#B8860B] hover:underline inline-flex items-center gap-1">
+                <i class="fas fa-link text-xs"></i>صنع بواسطه KarimSalah
+            </a>
+        </p>
+    </footer>
+
+    <!-- زر الواتساب العائم (بحجم أصغر) -->
+    <a href="https://wa.me/201127092067" target="_blank" class="fixed whatsapp-float bg-green-500 rounded-full flex items-center justify-center text-white shadow-2xl hover:bg-green-600 transition z-50 animate-bounce">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- زر العودة للأعلى -->
+    <button x-show="windowScroll > 300" @click="scrollToTop" class="fixed bottom-24 left-6 w-12 h-12 bg-[#8B1A1A] rounded-full flex items-center justify-center text-white shadow-2xl hover:bg-[#5C0F0F] transition z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- مودال عرض الصور (بدون زر إغلاق) -->
+    <div id="imageModal" class="modal" :class="{'active': modalOpen}" @click="modalOpen = false">
+        <div class="modal-content" @click.stop>
+            <img :src="modalImageSrc" alt="">
+        </div>
+    </div>
+
+    <script>
+        function industrialSystem() {
+            return {
+                windowScroll: 0,
+                sidebarOpen: false,
+                activeProduct: null,
+                showAllProjects: false,
+                modalOpen: false,
+                modalImageSrc: '',
+                contactName: '',
+                contactEmail: '',
+                contactPhone: '',
+                contactMessage: '',
+                quoteProduct: '',
+                quoteQuantity: '',
+                quoteCompany: '',
+                quotePhone: '',
+
+                productDetails: {
+                    corrugated: {
+                        title: 'كرتون مضلع',
+                        images: [
+                            'https://iili.io/qqiRkMX.jpg',
+                            'https://iili.io/qqiRKv4.jpg',
+                            'https://iili.io/qCZzZps.jpg',
+                            'https://iili.io/qCZzLYX.jpg'
+                        ]
+                    },
+                    investment: {
+                        title: 'كرتون استثماري',
+                        images: [
+                            'https://iili.io/qCZzWLQ.jpg',
+                            'https://iili.io/qqiRvPn.jpg',
+                            'https://iili.io/qCZzwrP.jpg',
+                            'https://iili.io/qCZzhBV.jpg',
+                            'https://iili.io/qCZzjEB.jpg',
+                            'https://iili.io/qCZzkkg.jpg',
+                            'https://iili.io/qCZzUhv.jpg',
+                            'https://iili.io/qCZz6EN.jpg'
+                        ]
+                    },
+                    envelopes: {
+                        title: 'أظرف ورقية',
+                        images: [
+                            'https://iili.io/qqiRgSf.jpg',
+                            'https://images.unsplash.com/photo-1581092795060-1c2c6b9ba26c?w=600',
+                            'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',
+                            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600'
+                        ]
+                    },
+                    plastic: {
+                        title: 'تشكيل البلاستيك',
+                        images: [
+                            'https://images.unsplash.com/photo-1605600658-0ef7193f39be?w=600',
+                            'https://images.unsplash.com/photo-1581092795060-1c2c6b9ba26c?w=600',
+                            'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',
+                            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600'
+                        ]
+                    },
+                    silver: {
+                        title: 'صناعة السلفان',
+                        images: [
+                            'https://images.unsplash.com/photo-1581092795060-1c2c6b9ba26c?w=600',
+                            'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',
+                            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600',
+                            'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600'
+                        ]
+                    },
+                    vacuum: {
+                        title: 'صناعة الفاكيوم',
+                        images: [
+                            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600',
+                            'https://images.unsplash.com/photo-1581092795060-1c2c6b9ba26c?w=600',
+                            'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',
+                            'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600'
+                        ]
+                    }
+                },
+
+                init() {
+                    window.addEventListener('scroll', () => {
+                        this.windowScroll = window.scrollY;
+                        this.handleScrollAnimation();
+                    });
+
+                    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                        anchor.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const target = document.querySelector(anchor.getAttribute('href'));
+                            if (target) {
+                                target.scrollIntoView({ behavior: 'smooth' });
+                                this.sidebarOpen = false;
+                            }
+                        });
+                    });
+
+                    setTimeout(() => this.handleScrollAnimation(), 100);
+                },
+
+                handleScrollAnimation() {
+                    const elements = document.querySelectorAll('.animate-on-scroll');
+                    elements.forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight - 100) {
+                            el.classList.add('visible');
+                        }
+                    });
+                },
+
+                openSidebar() {
+                    this.sidebarOpen = true;
+                },
+
+                showProductDetail(productKey) {
+                    this.activeProduct = productKey;
+                    setTimeout(() => {
+                        document.getElementById('product-detail-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                },
+
+                scrollToProducts() {
+                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                },
+
+                openImageModal(src) {
+                    this.modalImageSrc = src;
+                    this.modalOpen = true;
+                },
+
+                scrollToTop() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                },
+
+                sendViaWhatsApp() {
+                    const text = `الاسم: ${this.contactName}%0Aالبريد: ${this.contactEmail}%0Aالهاتف: ${this.contactPhone}%0Aالرسالة: ${this.contactMessage}`;
+                    window.open(`https://wa.me/201127092067?text=${text}`, '_blank');
+                },
+
+                sendQuoteViaWhatsApp() {
+                    const text = `طلب عرض سعر:%0Aالمنتج: ${this.quoteProduct}%0Aالكمية: ${this.quoteQuantity}%0Aالشركة: ${this.quoteCompany}%0Aرقم الهاتف: ${this.quotePhone}`;
+                    window.open(`https://wa.me/201127092067?text=${text}`, '_blank');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
