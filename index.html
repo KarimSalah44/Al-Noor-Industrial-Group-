@@ -101,7 +101,7 @@
             animation: pulse 2s infinite;
         }
 
-        /* مودال الصور - جديد */
+        /* مودال الصور */
         .modal {
             display: none;
             position: fixed;
@@ -199,23 +199,53 @@
             display: block;
         }
 
-        /* أنماط جديدة للمشاريع - تم التعديل */
-        .project-overlay {
-            background: rgba(0, 0, 0, 0.4); /* خلفية سوداء شفافة خفيفة */
-            display: flex;
-            align-items: flex-end;
-            padding: 1.5rem;
-            transition: opacity 0.3s ease;
+        /* أنماط المشاريع الجديدة */
+        .project-item {
+            cursor: pointer;
         }
-        .project-overlay.hidden-overlay {
-            opacity: 0;
-            pointer-events: none;
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(139,26,26,0.95));
+            color: white;
+            padding: 1rem;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+            text-align: center;
         }
         .project-overlay h4 {
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8); /* ظل للنص */
+            font-size: 1.25rem;
             font-weight: bold;
-            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
+        .project-item.hide-overlay .project-overlay {
+            transform: translateY(100%);
+        }
+        .hidden-projects {
+            display: none;
+        }
+        .hidden-projects.show {
+            display: block;
+        }
+        .btn-view-all {
+            background: #8B1A1A;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 2rem auto 0;
+            display: block;
+            width: fit-content;
+        }
+        .btn-view-all:hover {
+            background: #5C0F0F;
+        }
+
         /* تصميم أزرار الواتساب الجديدة */
         .whatsapp-btn {
             background: linear-gradient(145deg, #ffffff, #f0f0f0);
@@ -232,18 +262,19 @@
         .client-logo {
             width: 100%;
             height: 100%;
-            object-fit: contain;
-            max-height: 80px;
+            object-fit: cover; /* تجعل الصورة تملأ الإطار */
+            max-height: 120px;
         }
         .client-card {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
+            padding: 0; /* إزالة الحشو */
             background: white;
             border-radius: 1rem;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             height: 120px;
+            overflow: hidden; /* لقص الزوائد */
         }
         /* فريق القيادة */
         .team-img {
@@ -260,6 +291,13 @@
             bottom: 20px;
             left: 20px;
             font-size: 1.8rem;
+        }
+        /* تنسيق روابط التواصل */
+        .contact-info a, .contact-info span {
+            transition: color 0.3s;
+        }
+        .contact-info a:hover {
+            color: var(--accent);
         }
     </style>
 </head>
@@ -370,8 +408,8 @@
             <a href="#contact" @click="sidebarOpen = false">اتصل بنا</a>
         </div>
         <div class="sidebar-social">
-            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
-            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.facebook.com/share/16Yqampn5x/" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="mailto:elnourprintco@gmail.com" class="text-3xl hover:text-amber-300 transition"><i class="fas fa-envelope"></i></a>
             <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
             <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
         </div>
@@ -467,7 +505,7 @@
                 <!-- بطاقة كرتون مضلع -->
                 <div @click="showProductDetail('corrugated')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll">
                     <div class="h-56 overflow-hidden">
-                        <img src="https://iili.io/qqPIaMG.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <img src="https://iili.io/qqiRkMX.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl text-gray-800 mb-2">كرتون مضلع</h3>
@@ -481,7 +519,7 @@
                 <!-- بطاقة كرتون استثماري -->
                 <div @click="showProductDetail('investment')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll delay-1">
                     <div class="h-56 overflow-hidden">
-                        <img src="https://iili.io/qqiRFaf.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <img src="https://iili.io/qCZzUhv.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl text-gray-800 mb-2">كرتون استثماري</h3>
@@ -537,7 +575,7 @@
                 <!-- بطاقة صناعة الفاكيوم -->
                 <div @click="showProductDetail('vacuum')" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group animate-on-scroll delay-5">
                     <div class="h-56 overflow-hidden">
-                        <img src="https://iili.io/qCSEaI4.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <img src="https://iili.io/qz5w1ZG.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="font-bold text-xl text-gray-800 mb-2">صناعة الفاكيوم</h3>
@@ -550,7 +588,7 @@
                 </div>
             </div>
 
-            <!-- أقسام تفاصيل المنتجات (تظهر عند النقر) - تم إزالة زر الإغلاق من الأعلى وإضافته في الأسفل -->
+            <!-- أقسام تفاصيل المنتجات (تظهر عند النقر) -->
             <div id="product-detail-container" class="mt-16 space-y-12">
                 <template x-for="(product, key) in productDetails" :key="key">
                     <div x-show="activeProduct === key" x-transition class="product-detail-section bg-gray-50 rounded-3xl p-8">
@@ -606,52 +644,97 @@
         </div>
     </section>
 
-    <!-- المشاريع (مع خلفية خفيفة وظل نص) -->
+    <!-- المشاريع (على غرار الكود الثاني) -->
     <section id="projects" class="py-20 bg-white">
         <div class="container mx-auto px-4 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-4xl font-black text-gray-800 mb-4">أحدث المشاريع</h2>
                 <p class="text-gray-600 max-w-2xl mx-auto">نفخر بتنفيذ مشاريع كبرى لشركات رائدة</p>
             </div>
+            <!-- المشاريع الظاهرة (6) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- كل مشروع يحتوي على حالة نقرة محلية -->
-                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
-                    <img src="https://iili.io/qff4ZdP.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
-                        <h4 class="text-white font-bold text-xl">صناعات الكرتون</h4>
+                <!-- مشروع 1 -->
+                <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                    <img src="https://iili.io/qff4ZdP.jpg" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    <div class="project-overlay" x-show="overlayVisible" x-transition>
+                        <h4>صناعات الكرتون</h4>
                     </div>
                 </div>
-                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
-                    <img src="https://iili.io/qff4yhJ.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
-                        <h4 class="text-white font-bold text-xl">خط إنتاج جديد - العاشر</h4>
+                <!-- مشروع 2 -->
+                <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                    <img src="https://iili.io/qff4yhJ.jpg" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    <div class="project-overlay" x-show="overlayVisible" x-transition>
+                        <h4>خط إنتاج جديد - العاشر</h4>
                     </div>
                 </div>
-                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
-                    <img src="https://iili.io/qff6d1p.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
-                        <h4 class="text-white font-bold text-xl">تصدير للسعودية</h4>
+                <!-- مشروع 3 -->
+                <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                    <img src="https://iili.io/qff6d1p.jpg" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    <div class="project-overlay" x-show="overlayVisible" x-transition>
+                        <h4>تصدير للسعودية</h4>
                     </div>
                 </div>
-                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
-                    <img src="https://iili.io/qff62rN.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
-                        <h4 class="text-white font-bold text-xl">تصميم خاص لكل شركة</h4>
+                <!-- مشروع 4 -->
+                <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                    <img src="https://iili.io/qff62rN.jpg" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    <div class="project-overlay" x-show="overlayVisible" x-transition>
+                        <h4>تصميم خاص لكل شركة</h4>
                     </div>
                 </div>
-                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
-                    <img src="https://iili.io/qff6lQj.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
-                        <h4 class="text-white font-bold text-xl">مصنع ورق - تشكيل البلاستك</h4>
+                <!-- مشروع 5 -->
+                <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                    <img src="https://iili.io/qff6lQj.jpg" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    <div class="project-overlay" x-show="overlayVisible" x-transition>
+                        <h4>مصنع ورق - تشكيل البلاستك</h4>
                     </div>
                 </div>
-                <div class="group relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }">
-                    <img src="https://iili.io/qff4See.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 project-overlay" :class="{ 'hidden-overlay': !overlayVisible }" @click="overlayVisible = !overlayVisible">
-                        <h4 class="text-white font-bold text-xl">مشروع جديد</h4>
+                <!-- مشروع 6 -->
+                <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                    <img src="https://iili.io/qff4See.jpg" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    <div class="project-overlay" x-show="overlayVisible" x-transition>
+                        <h4>مشروع جديد</h4>
                     </div>
                 </div>
             </div>
+
+            <!-- المشاريع المخفية (4 إضافية) -->
+            <div class="hidden-projects" :class="{ 'show': showAllProjects }" x-show="showAllProjects" x-transition>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                    <!-- مشروع 7 -->
+                    <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=400&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                        <div class="project-overlay" x-show="overlayVisible" x-transition>
+                            <h4>مشروع 7</h4>
+                        </div>
+                    </div>
+                    <!-- مشروع 8 -->
+                    <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&h=400&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                        <div class="project-overlay" x-show="overlayVisible" x-transition>
+                            <h4>مشروع 8</h4>
+                        </div>
+                    </div>
+                    <!-- مشروع 9 -->
+                    <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&h=400&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                        <div class="project-overlay" x-show="overlayVisible" x-transition>
+                            <h4>مشروع 9</h4>
+                        </div>
+                    </div>
+                    <!-- مشروع 10 -->
+                    <div class="project-item relative overflow-hidden rounded-2xl shadow-lg h-64" x-data="{ overlayVisible: true }" @click="overlayVisible = !overlayVisible" :class="{ 'hide-overlay': !overlayVisible }">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=400&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                        <div class="project-overlay" x-show="overlayVisible" x-transition>
+                            <h4>مشروع 10</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر عرض الكل / إخفاء -->
+            <button class="btn-view-all" @click="toggleProjects">
+                <span x-text="showAllProjects ? 'إخفاء' : 'عرض الكل'"></span>
+            </button>
         </div>
     </section>
 
@@ -794,28 +877,31 @@
         </div>
     </section>
 
-    <!-- عملاؤنا (مع إمكانية تكبير الصور) - تم التعديل -->
+    <!-- عملاؤنا (مع إمكانية تكبير الصور) -->
     <section id="clients" class="py-20 bg-gray-50">
         <div class="container mx-auto px-4 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-black text-gray-800 mb-4">عملاؤنا</h2>
+                <h2 class="text-4xl font-black text-gray-800 mb-4">عملاؤنا المميزون</h2>
                 <p class="text-gray-600 max-w-2xl mx-auto">نفخر بثقة كبرى الشركات</p>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
                 <div @click="openImageModal('https://iili.io/qff4yhJ.jpg')" class="client-card cursor-pointer">
                     <img src="https://iili.io/qff4yhJ.jpg" class="client-logo">
                 </div>
-                <div @click="openImageModal('https://via.placeholder.com/150x80/8B1A1A/ffffff?text=Client+2')" class="client-card cursor-pointer">
-                    <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
-                </div>
-                <div @click="openImageModal('https://via.placeholder.com/150x80/B8860B/ffffff?text=Client+3')" class="client-card cursor-pointer">
-                    <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
-                </div>
-                <div @click="openImageModal('https://via.placeholder.com/150x80/8B1A1A/ffffff?text=Client+4')" class="client-card cursor-pointer">
+                <div @click="openImageModal('https://iili.io/qCZzLYX.jpg')" class="client-card cursor-pointer">
                     <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
                 </div>
                 <div @click="openImageModal('https://iili.io/qCZzLYX.jpg')" class="client-card cursor-pointer">
                     <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
+                </div>
+                <div @click="openImageModal('https://iili.io/qCZzLYX.jpg')" class="client-card cursor-pointer">
+                    <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
+                </div>
+                <div @click="openImageModal('https://iili.io/qCZzLYX.jpg')" class="client-card cursor-pointer">
+                    <img src="https://iili.io/qCZzLYX.jpg" class="client-logo">
+                </div>
+                <div @click="openImageModal('https://iili.io/qff4yhJ.jpg')" class="client-card cursor-pointer">
+                    <img src="https://iili.io/qff4yhJ.jpg" class="client-logo">
                 </div>
             </div>
         </div>
@@ -831,7 +917,7 @@
         </div>
     </section>
 
-    <!-- قسم اتصل بنا - أزرار حمراء وبيضاء -->
+    <!-- قسم اتصل بنا - مع التعديلات المطلوبة -->
     <section id="contact" class="py-20 bg-gradient-to-br from-[#8B1A1A] to-[#5C0F0F] text-white">
         <div class="container mx-auto px-4 lg:px-8">
             <div class="text-center mb-16">
@@ -840,28 +926,35 @@
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- معلومات الاتصال -->
-                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 contact-info">
+                    <!-- الرقم الأول: اتصال -->
                     <div class="flex items-center gap-4 mb-6">
                         <i class="fas fa-phone-alt text-3xl text-amber-300"></i>
-                        <a href="https://wa.me/201127092067" class="text-xl hover:text-amber-300 transition">01127092067</a>
+                        <a href="tel:01127092067" class="text-xl hover:text-amber-300 transition">01127092067</a>
                     </div>
+                    <!-- الرقم الثاني: واتساب -->
                     <div class="flex items-center gap-4 mb-6">
-                        <i class="fas fa-phone-alt text-3xl text-amber-300"></i>
+                        <i class="fab fa-whatsapp text-3xl text-amber-300"></i>
                         <a href="https://wa.me/201103393396" class="text-xl hover:text-amber-300 transition">01103393396</a>
                     </div>
+                    <!-- العنوان: رابط خرائط -->
                     <div class="flex items-center gap-4 mb-6">
                         <i class="fas fa-map-marker-alt text-3xl text-amber-300"></i>
-                        <span class="text-xl">المحلة الكبري – شارع زغلول الدكروري – متفرع من مكتب العمل.</span>
+                        <a href="https://maps.google.com/?q=المحلة الكبري – شارع زغلول الدكروري – متفرع من مكتب العمل" target="_blank" class="text-xl hover:text-amber-300 transition">المحلة الكبري – شارع زغلول الدكروري – متفرع من مكتب العمل.</a>
                     </div>
+                    <!-- البريد الإلكتروني: mailto -->
                     <div class="flex items-center gap-4 mb-6">
                         <i class="fas fa-envelope text-3xl text-amber-300"></i>
-                        <span class="text-xl">info@elnourgroup.com</span>
+                        <a href="mailto:elnourprintco@gmail.com" class="text-xl hover:text-amber-300 transition">elnourprintco@gmail.com</a>
                     </div>
+                    <!-- أيقونات التواصل الاجتماعي + واتساب -->
                     <div class="flex gap-6 mt-8">
-                        <a href="#" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-facebook"></i></a>
-                        <a href="#" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/share/16Yqampn5x/" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-facebook"></i></a>
                         <a href="#" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:elnourprintco@gmail.com" class="text-3xl hover:text-amber-300 transition"><i class="fas fa-envelope"></i></a>
                         <a href="#" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-instagram"></i></a>
+                        <!-- أيقونة واتساب جديدة -->
+                        <a href="https://wa.me/201127092067" class="text-3xl hover:text-amber-300 transition"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
 
@@ -922,7 +1015,7 @@
         </p>
     </footer>
 
-    <!-- زر الواتساب العائم (بحجم أصغر) -->
+    <!-- زر الواتساب العائم -->
     <a href="https://wa.me/201127092067" target="_blank" class="fixed whatsapp-float bg-green-500 rounded-full flex items-center justify-center text-white shadow-2xl hover:bg-green-600 transition z-50 animate-bounce">
         <i class="fab fa-whatsapp"></i>
     </a>
@@ -932,7 +1025,7 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- مودال عرض الصور (بدون زر إغلاق) -->
+    <!-- مودال عرض الصور -->
     <div id="imageModal" class="modal" :class="{'active': modalOpen}" @click="modalOpen = false">
         <div class="modal-content" @click.stop>
             <img :src="modalImageSrc" alt="">
@@ -962,7 +1055,6 @@
                         title: 'كرتون مضلع',
                         images: [
                             'https://iili.io/qqiRkMX.jpg',
-                            'https://iili.io/qqiRKv4.jpg',
                             'https://iili.io/qCZzZps.jpg',
                             'https://iili.io/qCZzLYX.jpg'
                         ]
@@ -974,6 +1066,7 @@
                             'https://iili.io/qqiRvPn.jpg',
                             'https://iili.io/qCZzwrP.jpg',
                             'https://iili.io/qCZzhBV.jpg',
+                            'https://iili.io/qqiRKv4.jpg',
                             'https://iili.io/qCZzjEB.jpg',
                             'https://iili.io/qCZzkkg.jpg',
                             'https://iili.io/qCZzUhv.jpg',
@@ -984,36 +1077,38 @@
                         title: 'أظرف ورقية',
                         images: [
                             'https://iili.io/qqiRgSf.jpg',
-                            'https://images.unsplash.com/photo-1581092795060-1c2c6b9ba26c?w=600',
-                            'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',
-                            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600'
+                            'https://iili.io/qzIpGxR.jpg',
+                            'https://iili.io/qzIphlt.jpg',
+                            'https://iili.io/qzThaoB.jpg'
                         ]
                     },
                     plastic: {
                         title: 'تشكيل البلاستيك',
                         images: [
                             'https://images.unsplash.com/photo-1605600658-0ef7193f39be?w=600',
-                            'https://images.unsplash.com/photo-1581092795060-1c2c6b9ba26c?w=600',
-                            'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',
-                            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600'
+                            '',
+                            '',
+                            ''
                         ]
                     },
                     silver: {
                         title: 'صناعة السلفان',
                         images: [
                             'https://images.unsplash.com/photo-1581092795060-1c2c6b9ba26c?w=600',
-                            'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',
-                            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600',
-                            'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600'
+                            '',
+                            '',
+                            ''
                         ]
                     },
                     vacuum: {
                         title: 'صناعة الفاكيوم',
                         images: [
-                            'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600',
-                            'https://images.unsplash.com/photo-1581092795060-1c2c6b9ba26c?w=600',
-                            'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',
-                            'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600'
+                            'https://iili.io/qz5w1ZG.jpg',
+                            'https://iili.io/qCSEaI4.jpg',
+                            'https://iili.io/qz5w68P.jpg',
+                            'https://iili.io/qz5wA4p.jpg',
+                            'https://iili.io/qz5wpFp.jpg',
+                            'https://iili.io/qz5jiQf.jpg'
                         ]
                     }
                 },
@@ -1060,7 +1155,8 @@
                 },
 
                 scrollToProducts() {
-                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                    // التمرير إلى بداية قسم المنتجات (مكان البطاقات)
+                    document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
                 },
 
                 openImageModal(src) {
@@ -1080,6 +1176,10 @@
                 sendQuoteViaWhatsApp() {
                     const text = `طلب عرض سعر:%0Aالمنتج: ${this.quoteProduct}%0Aالكمية: ${this.quoteQuantity}%0Aالشركة: ${this.quoteCompany}%0Aرقم الهاتف: ${this.quotePhone}`;
                     window.open(`https://wa.me/201127092067?text=${text}`, '_blank');
+                },
+
+                toggleProjects() {
+                    this.showAllProjects = !this.showAllProjects;
                 }
             }
         }
